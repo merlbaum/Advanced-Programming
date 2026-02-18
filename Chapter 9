@@ -1,0 +1,251 @@
+import pickle
+
+
+def main():
+    #demo1()
+    #demo2()
+    #demo3()
+    #demo4()
+    #demo5()
+    #demo6()
+    read_data()
+
+def demo6():
+    again = 'y'  # To control loop repetition
+
+    # Open a file for binary writing.
+    with open('info.dat', 'wb') as output_file:
+        # Get data until the user wants to stop.
+        while again.lower() == 'y':
+            # Get data about a person and save it.
+            save_data(output_file)
+
+            # Does the user want to enter more data?
+            again = input('Enter more data? (y/n): ')
+
+
+# The save_data function gets address data about a person,
+# stores it in a dictionary, and then pickles the
+# dictionary to the specified file.
+def save_data(file):
+    # Create an empty dictionary.
+    person = {}
+
+    # Get data for a person and store
+    # it in the dictionary.
+    person['name'] = input('Name: ')
+    person['street number'] = int(input('Street Number: '))
+    person['street name'] = input('Street Name: ')
+
+    # Pickle the dictionary.
+    pickle.dump(person, file)
+
+    #Reading the Persons dictionaries
+    end_of_file = False  # To indicate end of file
+
+    # Open a file for binary reading.
+def read_data():
+    end_of_file = False
+    with open('info.dat', 'rb') as input_file:
+        # Read to the end of the file.
+        while not end_of_file:
+            try:
+                # Unpickle the next object.
+                person = pickle.load(input_file)
+
+                # Display the object.
+                display_data(person)
+            except EOFError:
+                # Set the flag to indicate the end
+                # of the file has been reached.
+                end_of_file = True
+
+
+# The display_data function displays the person data
+# in the dictionary that is passed as an argument.
+def display_data(person):
+    print('Name:', person['name'])
+    print('Street Number:', person['street number'])
+    print('Street Name:', person['street name'])
+    print()
+
+
+def demo5():
+    phonebook_family = {'Mommy': "555-1234", "Tatty": "555-5678",
+                         "Brother": "555-9123", "Zaidy": "555-9876"}
+    phonebook_business = {'Boss': "555-1234", "Co-worker": "555-5678",
+                        "HR": "555-9123"}
+    phonebook_friends = {'Yossel': "555-1234", "Yankel": "555-5678",
+                 "Shmerel": "555-9123"}
+    with open('phonebook.dat','wb') as outputfile:
+        pickle.dump(phonebook_family, outputfile)
+        pickle.dump(phonebook_friends, outputfile)
+        pickle.dump(phonebook_business, outputfile)
+
+    eof = False
+    with open('phonebook.dat', 'rb') as inputfile:
+        while not eof:
+            try:
+                phone_b = pickle.load(inputfile)
+                print(phone_b)
+            except EOFError:
+                eof = True
+
+
+def demo4():
+    myset = set()
+    list = [1, 2, 3, 2, 3]
+    print("======= 1 =====")
+    print(myset)
+    myset = set(list)
+    print("======= 2 =====")
+    print(myset)
+    myset2 = {1, 2, 3, 2, "AA", 3.1}
+    print("======= 3 =====")
+    print(type(myset2))
+    print("======= 4 =====")
+    print(myset2)
+    myset3 = set('abcdeacd')
+    print("======= 5 =====")
+    print(myset3)
+    myset3 = set(['one', 'two', 'three'])
+    print("======= 6 =====")
+    print(myset3)
+    myset3 = set('one two three')
+    print("======= 7 =====")
+    print(len(myset3))
+    for i in myset3:
+        print(i, end=" ")
+
+    print("======= 8 =====")
+    myset.add(4)
+    myset.add(5)
+    myset.add(2)
+    print(myset)
+    myset.update('789')
+    myset.update([10, 11, 12])
+    print(myset)
+    myset.remove(4)
+    print("===== 9 =====")
+    print(myset)
+    #myset.remove(20)
+    myset.discard(20)
+    print("===== 10 =====")
+    print(myset)
+    set1 = {1, 2, 3, 4}
+    set2 = {3, 4, 5, 6, 7}
+    set3 = set1 | set2
+    print("===== 10 =====")
+    print(f"Union =  {set3}")
+    set3 = set1.intersection(set2)
+    print(f"Intersection = {set3}")
+    set3 = set1.difference(set2)
+    print(f"Difference = {set3}")
+    set3 = set2 - set1
+    print(f"Difference2 = {set3}")
+    set3 = set1.symmetric_difference(set2)
+    print(f"Symetric Difference = {set3}")
+
+def demo3():
+    phonebook = {'Yossel': "555-1234", "Yankel": "555-5678",
+                 "Shmerel": "555-9123"}
+    #phonebook.clear()
+    print(phonebook)
+    print(phonebook.get("Yankel"))
+    print(phonebook.get("Yanky","Not found"))
+    print(phonebook.items())
+    for key in phonebook:
+        print(f"key = {key}")
+    print("----------")
+    for key in phonebook.keys():
+        print(f"key = {key}")
+    print("----------")
+    for val in phonebook.values():
+        print(f"val = {val}")
+    print("----------")
+    print(phonebook.pop("Yossel"))
+    print(phonebook)
+    key_item, val_item = phonebook.popitem()
+    print(f"key = {key_item}, value = {val_item}")
+    print(phonebook)
+    print(phonebook.pop("Yossi", "not found"))
+
+    print("=======================")
+    phonebook1 = {'Yossel': "555-1234", "Yankel": "555-5678",
+                 "Shmerel": "555-9123", "Heshy": "555-9124"}
+    phonebook2 = {'Pinky': "555-1214", "Yitzy": "555-5778",
+                 "Heshy": "555-9125"}
+    phonebook = phonebook1 | phonebook2
+    print(phonebook)
+
+    for i in phonebook:
+        print(i, end=" ")
+    print("\n==============")
+    for i in phonebook.items():
+        print(i, end=" ")
+    print("\n==============")
+    for i in phonebook.values():
+        print(i, end=" ")
+    print("\n==============")
+    for k, v in phonebook.items():
+        print(f"k = {k}, v = {v}", end=" ")
+    print("\n==============")
+
+    numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    #squares = {}
+    # for item in numbers:
+    #     squares[item] = item ** 2
+    squares = {item:item**2 for item in numbers}
+    print(squares)
+    phonebook_copy = {k:v for k,v in phonebook.items()}
+    print(phonebook_copy)
+    squares = {item: item ** 2 for item in numbers if item % 2 == 0}
+    print(squares)
+
+    populations = {'Tokyo': 37435191, 'Delhi': 29399141,
+                   'Shanghai': 26317104, 'Sao Paulo': 21846507,
+                   'Mexico City': 21671908, 'Cairo': 20484965}
+    largest = {city:population for city, population in populations.items() if population > 25000000}
+    print(largest)
+
+
+
+
+def demo2():
+    test_scores = {'Yossel':[90, 85, 76], "Yankel":[89, 91, 98],
+                   "Shmerel":[92, 81, 80], (1,2,3):[3, 6, 9]}
+    print(test_scores["Yankel"])
+    employee1 = {'Name':"Yankel Cohen", 'id': 1234, "Pay rate": 25}
+    employee2 = {'Name': "Yossel Gold", 'id': 5678, "Pay rate": 30}
+    employees = [employee1, employee2]
+    print(employees[1])
+    print("---------------")
+    for emp in employees:
+        for obj in emp:
+            print(f"{obj}->{emp[obj]} ")
+        print()
+
+
+
+def demo1():
+    phonebook = {'Yossel':"555-1234", "Yankel":"555-5678",
+                 "Shmerel":"555-9123"}
+    print(phonebook)
+    print(phonebook['Yankel'])
+    #print(phonebook["Avrumal"])
+    name = input("Enter name to search for: ")
+    if name in phonebook:
+        print(phonebook[name])
+    else:
+        print("Name not found!")
+    phonebook["Avrumie"] = "555-6543"
+    print(phonebook)
+    phonebook["Avrumie"] = "555-9876"
+    print(phonebook)
+    print(f"Size of phonebook is {len(phonebook)}")
+    del phonebook['Yossel']
+    print(f"Size of phonebook is {len(phonebook)}")
+
+
+if __name__ == "__main__":
+    main()
